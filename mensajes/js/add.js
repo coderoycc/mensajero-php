@@ -7,7 +7,10 @@ $(document).ready(function () {
     maxTime: '23:00',
     stepping: 15
   });
-
+  var current = new Date();
+  var hours = `${(current.getHours() + 1) > 9 ? '':'0'}${(current.getHours() + 1)}`;
+  var minutes = (current.getMinutes() / 30) >= 1.0 ? '30' : '00'; 
+  $("#hora").val(`${hours}:${minutes}`);
   $('.colorHexa').colorpicker()
   $('.colorHexa').on('colorpickerChange', function (event) {
     $('.colorHexa .fa-square').css('color', event.color.toString());
